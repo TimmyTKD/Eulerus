@@ -310,6 +310,12 @@ namespace eulerus::number_theory {
             // Construct a congruence class with a value between 0 and `M`
             Congruence(std::integral auto x) : value(mod(x, M)) {}
 
+            // Output the congruence class to an io stream
+            friend std::ostream& operator<<(std::ostream& os, const Congruence& congruence) {
+                os << congruence.value;
+                return os;
+            }
+
             // Check if the congruence class has a modular inverse
             bool invertible() const {
                 return value != 0 && gcd(value, M) == 1;
