@@ -301,9 +301,9 @@ namespace eulerus::number_theory {
     // Class representing a congruence class modulo `M`
     template <std::size_t M>
     class Congruence {
+        std::size_t value;
+        
         public:
-            std::size_t value;
-
             // Constructor a congruence class with a value of 0 by default
             Congruence() : value(0) {}
 
