@@ -316,6 +316,11 @@ namespace eulerus::number_theory {
                 return os;
             }
 
+            // Return the numeric value of the congruence class
+            std::size_t get_value() const {
+                return value;
+            }
+
             // Check if the congruence class has a modular inverse
             bool invertible() const {
                 return value != 0 && gcd(value, M) == 1;
