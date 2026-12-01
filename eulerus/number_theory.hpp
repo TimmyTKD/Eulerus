@@ -468,3 +468,13 @@ namespace eulerus::number_theory {
             }
     };
 }
+
+// Custom specialization of std::hash for Congruence class
+template<std::size_t M>
+struct std::hash<eulerus::number_theory::Congruence<M>>
+{
+    std::size_t operator()(const eulerus::number_theory::Congruence<M>& congruence) const
+    {
+        return std::hash<std::size_t>{}(congruence.value);
+    }
+};
