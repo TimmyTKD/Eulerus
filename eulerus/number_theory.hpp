@@ -475,6 +475,6 @@ struct std::hash<eulerus::number_theory::Congruence<M>>
 {
     std::size_t operator()(const eulerus::number_theory::Congruence<M>& congruence) const
     {
-        return std::hash<std::size_t>{}(congruence.value);
+        return std::hash<std::size_t>{}(congruence.get_value());
     }
 };
