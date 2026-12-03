@@ -348,10 +348,16 @@ namespace eulerus::number_theory {
                 if (value == 0 || value == 1 || exp == 1) return value;
 
                 std::size_t result = 1;
+                std::size_t base = value;
 
-                // Compute the power by repeated multiplication, reducing modulo `M` at each step to avoid overflow
-                for (std::size_t i = 0; i < exp; i++) {
-                    result = mod(result * value, M);
+                // Use exponentiation by squaring to efficiently compute the power
+                while (exp > 0) {
+                    if (exp % 2 == 1) {
+                        result = mod(result * base, M);
+                    }
+
+                    exp /= 2;
+                    base = mod(base * base, M);
                 }
 
                 return result;
