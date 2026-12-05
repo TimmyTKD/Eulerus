@@ -19,6 +19,7 @@ namespace eulerus::number_theory {
     inline T mod(std::integral auto x, T m) {
         assert(m != 0);
 
+        // Handle negative values of `x` and `m` to ensure the result is always non-negative and less than `m`
         if (m < 0) {
             if (x < 0) {
                 return x % m;
@@ -42,6 +43,7 @@ namespace eulerus::number_theory {
         
         auto r = mod(x, m);
 
+        // Handle negative values of `x` and `m` to ensure the quotient is calculated correctly
         if ((x < 0) == (m < 0)) {
             q = x / m;
         } else {
