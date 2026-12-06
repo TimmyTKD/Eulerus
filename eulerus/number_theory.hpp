@@ -214,8 +214,8 @@ namespace eulerus::number_theory {
     }
 
     // Return the greatest common divisor of `a` and `b`, and store the Bézout coefficients for `a` and `b` in `x` and `y` respectively
-    inline auto gcd(std::integral auto a, std::integral auto b, std::integral auto& x, std::integral auto& y) {
-        using Common = std::common_type_t<decltype(a), decltype(b), decltype(x), decltype(y)>;
+    inline auto gcd(std::integral auto a, std::integral auto b, std::signed_integral auto& x, std::signed_integral auto& y) {
+        using Common = std::make_signed_t<std::common_type_t<decltype(a), decltype(b), decltype(x), decltype(y)>>;
 
         if (a == 0 && b == 0) {
             x = 0;
@@ -223,8 +223,11 @@ namespace eulerus::number_theory {
             return Common(0);
         }
 
-        if (a < 0) a *= -1;
-        if (b < 0) b *= -1;
+        bool a_negative = a < 0;
+        bool b_negative = b < 0;
+
+        if (a_negative) a *= -1;
+        if (b_negative) b *= -1;
 
         Common d = b > a ? b : a;
         Common modulus = b > a ? a : b;
@@ -246,8 +249,8 @@ namespace eulerus::number_theory {
         y_current = y_previous;
 
         if (b > a) std::swap(x_current, y_current);
-        if (a < 0) x_current *= -1;
-        if (b < 0) y_current *= -1;
+        if (a_negative) x_current *= -1;
+        if (b_negative) y_current *= -1;
 
         x = x_current;
         y = y_current;
