@@ -331,7 +331,7 @@ namespace eulerus::number_theory {
 
             // Return the modular inverse of the congruence class, if it exists
             Congruence inverse() const {
-                std::size_t x, y;
+                std::make_signed_t<std::size_t> x, y;
                 
                 // Find a solution to the linear Diophantine equation `value * x + M * y = 1`, where `x` is the modular inverse of `value` modulo `M`
                 if (value != 0 && is_lde_solvable(value, M, 1, x, y)) {
