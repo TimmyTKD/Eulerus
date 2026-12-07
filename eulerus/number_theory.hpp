@@ -476,6 +476,18 @@ namespace eulerus::number_theory {
                 return *this;
             }
     };
+
+    // Return the unique solution of `x ≡ a (mod M)` and `x ≡ b (mod M2)` as a congruence class modulo `M*M2`, if it exists
+    template <std::size_t M, std::size_t M2>
+    Congruence<M*M2> solve_congruences(Congruence<M> a, Congruence<M2> b) {
+        try {
+            auto inverse = Congruence<M>(M2).inverse();
+            auto coefficient = inverse * a.get_value() - inverse * b.get_value();
+            return M2 * coefficient.get_value() + b.get_value();
+        } catch (const std::runtime_error& e) {
+            throw std::runtime_error("Cannot solve the system of congruences: " + std::string(e.what()));
+        }
+    }
 }
 
 // Custom specialization of std::hash for Congruence class
