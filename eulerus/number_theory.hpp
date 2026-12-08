@@ -485,7 +485,7 @@ namespace eulerus::number_theory {
             auto coefficient = inverse * a.get_value() - inverse * b.get_value();
             return M2 * coefficient.get_value() + b.get_value();
         } catch (const std::runtime_error& e) {
-            throw std::runtime_error("Cannot solve the system of congruences: " + std::string(e.what()));
+            throw std::runtime_error("Cannot solve the system of congruences: the gcd of " + std::to_string(M) + " and " + std::to_string(M2) + " is not 1, so the system has no unique solution.");
         }
     }
 }
