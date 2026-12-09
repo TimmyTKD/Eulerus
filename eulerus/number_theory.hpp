@@ -477,15 +477,16 @@ namespace eulerus::number_theory {
             }
     };
 
-    // Return the unique solution of `x ≡ a (mod M)` and `x ≡ b (mod M2)` as a congruence class modulo `M*M2`, if it exists
+    // Return a solution to `x ≡ a (mod M)` and `x ≡ b (mod M2)`, if one exists
     template <std::size_t M, std::size_t M2>
-    Congruence<M*M2> solve_congruences(Congruence<M> a, Congruence<M2> b) {
-        try {
-            auto inverse = Congruence<M>(M2).inverse();
-            auto coefficient = inverse * a.get_value() - inverse * b.get_value();
-            return M2 * coefficient.get_value() + b.get_value();
-        } catch (const std::runtime_error& e) {
-            throw std::runtime_error("Cannot solve the system of congruences: the gcd of " + std::to_string(M) + " and " + std::to_string(M2) + " is not 1, so the system has no unique solution.");
+    auto solve_congruences(Congruence<M> a, Congruence<M2> b) {
+        std::make_signed_t<std::size_t> x, y;
+        auto d = gcd(M, M2, x, y);
+
+        if (mod(a.get_value() - b.get_value(), d) == 0) {
+            return mod((std::make_signed_t<std::size_t>)a * y * std::make_signed_t<std::size_t>(M2 / d) + (std::make_signed_t<std::size_t>)b * x * std::make_signed_t<std::size_t>(M / d), M * M2 / d);
+        } else {
+            throw std::runtime_error("No solution exists for the given congruences.");
         }
     }
 }
