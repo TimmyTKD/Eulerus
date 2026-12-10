@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "set_theory.hpp"
+using signed_size_t = std::make_signed_t<std::size_t>;
 
 namespace eulerus::number_theory {
     /* -------------------------------------------------------------------------- */
@@ -331,7 +332,7 @@ namespace eulerus::number_theory {
 
             // Return the modular inverse of the congruence class, if it exists
             Congruence inverse() const {
-                std::make_signed_t<std::size_t> x, y;
+                signed_size_t x, y;
                 
                 // Find a solution to the linear Diophantine equation `value * x + M * y = 1`, where `x` is the modular inverse of `value` modulo `M`
                 if (value != 0 && is_lde_solvable(value, M, 1, x, y)) {
@@ -480,11 +481,11 @@ namespace eulerus::number_theory {
     // Return a solution to `x ≡ a (mod M)` and `x ≡ b (mod M2)`, if one exists
     template <std::size_t M, std::size_t M2>
     auto solve_congruences(Congruence<M> a, Congruence<M2> b) {
-        std::make_signed_t<std::size_t> x, y;
+        signed_size_t x, y;
         auto d = gcd(M, M2, x, y);
 
         if (mod(a.get_value() - b.get_value(), d) == 0) {
-            return mod((std::make_signed_t<std::size_t>)a * y * std::make_signed_t<std::size_t>(M2 / d) + (std::make_signed_t<std::size_t>)b * x * std::make_signed_t<std::size_t>(M / d), M * M2 / d);
+            return mod((signed_size_t)a * y * signed_size_t(M2 / d) + (signed_size_t)b * x * signed_size_t(M / d), M * M2 / d);
         } else {
             throw std::runtime_error("No solution exists for the given congruences.");
         }
