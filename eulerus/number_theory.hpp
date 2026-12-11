@@ -487,7 +487,7 @@ namespace eulerus::number_theory {
         if (mod(a.get_value() - b.get_value(), d) == 0) {
             return mod((signed_size_t)a * y * signed_size_t(M2 / d) + (signed_size_t)b * x * signed_size_t(M / d), M * M2 / d);
         } else {
-            throw std::runtime_error("No solution exists for the given congruences.");
+            throw std::runtime_error("No solution exists for: x = " + std::to_string(a.get_value()) + " (mod " + std::to_string(M) + ") and x = " + std::to_string(b.get_value()) + " (mod " + std::to_string(M2) + ")");
         }
     }
 }
