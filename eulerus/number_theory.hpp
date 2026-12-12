@@ -320,6 +320,10 @@ namespace eulerus::number_theory {
                 return os;
             }
 
+            std::size_t get_modulus() const {
+                return M;
+            }
+
             // Return the numeric value of the congruence class
             std::size_t get_value() const {
                 return value;
