@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cassert>
+#include <cstddef>
 
 namespace eulerus::combinatorics {
     /* -------------------------------------------------------------------------- */
@@ -8,13 +9,13 @@ namespace eulerus::combinatorics {
     /* -------------------------------------------------------------------------- */
 
     // Calculate the factorial of `n` (or `n!`)
-    inline unsigned long long factorial(int n) {
+    inline std::size_t factorial(int n) {
         assert(n >= 0);
 
         if (n == 0 || n == 1) return 1;
 
         // Note: this value will likely overflow for large `n`
-        unsigned long long result = 1;
+        std::size_t result = 1;
         for (int i = 2; i <= n; i++) {
             result *= i;
         }
@@ -23,7 +24,7 @@ namespace eulerus::combinatorics {
     }
 
     // Calculate the number of `r`-combinations of `n` (or `n` choose `r`)
-    inline unsigned long long nCr(int n, int r) {
+    inline std::size_t nCr(int n, int r) {
         assert(n >= 0);
         assert(r >= 0);
 
@@ -32,7 +33,7 @@ namespace eulerus::combinatorics {
         if (r > n / 2) r = n - r;
         
         // Note: this value will likely overflow for large `n`
-        unsigned long long result = 1;
+        std::size_t result = 1;
         for (int i = 1; i <= r; i++) {
             result *= n + 1 - i;
             result /= i;
@@ -42,7 +43,7 @@ namespace eulerus::combinatorics {
     }
 
     // Calculate the number of `r`-permutations of `n` (or `n` permute `r`)
-    inline unsigned long long nPr(int n, int r) {
+    inline std::size_t nPr(int n, int r) {
         assert(n >= 0);
         assert(r >= 0);
         
@@ -51,7 +52,7 @@ namespace eulerus::combinatorics {
         if (r == n) return factorial(n);
         
         // Note: this value will likely overflow for large `n`
-        unsigned long long result = 1;
+        std::size_t result = 1;
         for (int i = n - r + 1; i <= n; i++) {
             result *= i;
         }
