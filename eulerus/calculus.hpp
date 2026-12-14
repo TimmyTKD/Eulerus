@@ -5,6 +5,8 @@
 #include <complex>
 #include <numbers>
 
+#include "combinatorics.hpp"
+
 namespace eulerus::calculus {
     /* -------------------------------------------------------------------------- */
     /*                     Single-Variable Numerical Calculus                     */
@@ -58,6 +60,37 @@ namespace eulerus::calculus {
 
         // Approximate the derivative using the five-point stencil method
         return (-f(x + 2.0 * increment) + 8.0 * f(x + increment) - 8.0 * f(x - increment) + f(x - 2.0 * increment)) / (12.0 * increment);
+    }
+
+    /**
+     * @brief Numerically differentiate a single-variable function `f` at the value `x` to the `n`th order
+     * 
+     * @tparam T Data type of the function's arguments
+     * @tparam Func Function type
+     * @param f Function to differentiate
+     * @param x Value to differentiate the function at
+     * @param n Order of the derivative
+     * @param increment Increment between values for the numerical differentiation. Should be kept small to improve accuracy, but not too small to avoid floating-point errors
+     */
+    template <typename T, typename Func>
+    requires requires (Func f, T a, T b, double c) {(f(a) - f(b)) / c;}
+    auto differentiate_n(Func f, T x, int n, double increment = 0) {
+        assert(n > 0);
+
+        // Automatically determine an appropriate increment if one is not provided
+        if (increment <= 0) {
+            increment = std::pow(1e-16, 1.0 / (n + 1));
+        }
+
+        auto scale_factor = std::pow(increment, n);
+
+        // Approximate the `n`th derivative using the finite difference method
+        auto result = (n % 2 == 1 ? -1.0 : 1.0) * (f(x) - n * f(x + increment)) / scale_factor;
+        for (int k = 2; k <= n; k++) {
+            result += ((n - k) % 2 == 1 ? -1.0 : 1.0) * combinatorics::nCr(n, k) * f(x + k * increment) / scale_factor;
+        }
+
+        return result;
     }
 
     /**
