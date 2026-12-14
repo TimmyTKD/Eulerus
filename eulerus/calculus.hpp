@@ -56,8 +56,8 @@ namespace eulerus::calculus {
     auto differentiate(Func f, T x, double increment = 1e-6) {
         assert(increment > 0);
 
-        // Approximate the derivative using the central-difference method
-        return (f(x + increment) - f(x - increment)) / (2.0 * increment);
+        // Approximate the derivative using the five-point stencil method
+        return (-f(x + 2.0 * increment) + 8.0 * f(x + increment) - 8.0 * f(x - increment) + f(x - 2.0 * increment)) / (12.0 * increment);
     }
 
     /**
