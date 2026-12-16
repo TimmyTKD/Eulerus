@@ -55,7 +55,7 @@ namespace eulerus::calculus {
      */
     template <typename T, typename Func>
     requires requires (Func f, T a, T b, double c) {(f(a) - f(b)) / c;}
-    auto differentiate(Func f, T x, double increment = 1e-6) {
+    auto differentiate(Func f, T x, double increment = 1e-4) {
         assert(increment > 0);
 
         // Approximate the derivative using the five-point stencil method
