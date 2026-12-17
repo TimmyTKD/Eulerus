@@ -113,12 +113,6 @@ namespace eulerus::calculus {
 
         double two_pi = 2.0 * std::numbers::pi;
 
-        // Note: this value will likely overflow for large `n`
-        double n_factorial = 1.0;
-        for (int i = 2; i <= n; i++) {
-            n_factorial *= i;
-        }
-
         // Integrand of the Cauchy integral formula for the `n`th derivative of `f` at `x`
         auto F = [&f, &x, &n, &r](auto t) { 
             auto z = r * std::exp(std::complex(0.0, t));
@@ -127,6 +121,6 @@ namespace eulerus::calculus {
         };
 
         // Note: if `f` returns complex values, this returns the complex (both real and imaginary) value of the derivative
-        return integrate(F, 0.0, two_pi, iterations) * n_factorial / two_pi; 
+        return integrate(F, 0.0, two_pi, iterations) * combinatorics::factorial(n) / two_pi; 
     }
 }
