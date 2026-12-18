@@ -488,6 +488,7 @@ namespace eulerus::number_theory {
         signed_size_t x, y;
         auto d = gcd(M, M2, x, y);
 
+        // Use the Chinese Remainder Theorem, generalized to non-coprime moduli, to find a solution to the binary system of congruences
         if (mod(a.get_value() - b.get_value(), d) == 0) {
             return mod((signed_size_t)a * y * signed_size_t(M2 / d) + (signed_size_t)b * x * signed_size_t(M / d), M * M2 / d);
         } else {
