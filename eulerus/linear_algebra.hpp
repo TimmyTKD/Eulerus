@@ -212,8 +212,6 @@ namespace eulerus::linear_algebra {
             }
     };
 
-    // TODO: inverses and matrix "division"
-
     // Template deduction guide to deduce the Matrix type from multiple arrays of values 
     template <typename... Values, typename T = std::common_type_t<Values...>, std::size_t Columns>
     Matrix(const Values (&...args)[Columns]) -> Matrix<sizeof...(Values), Columns, T>;
